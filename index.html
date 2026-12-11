@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wesołych Świąt</title>
     <style>
-        /* Śnieżnobiałe tło, ale z bardzo delikatnym świątecznym akcentem */
+        /* Śnieżnobiałe tło z delikatnym wzorkiem śniegu */
         body {
-            background-color: #ffffff; /* Czysta biel */
-            background-image: radial-gradient(#e0e0e0 1px, transparent 1px); /* Delikatny wzór śniegu */
+            background-color: #ffffff;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
             background-size: 20px 20px;
             display: flex;
             flex-direction: column;
@@ -18,67 +18,79 @@
             margin: 0;
             font-family: Arial, sans-serif;
             position: relative;
-            overflow-x: hidden;
+            overflow: hidden; /* Zapobiega paskom przewijania od elementów w tle */
         }
 
-        /* Kontener na zdjęcie, żeby dodać mu ładną ramkę */
+        /* Kontener na zdjęcie - elegancka, czerwona ramka */
         .photo-container {
             padding: 15px;
             background-color: #ffffff;
-            border: 6px solid #B30000; /* Świąteczna, głęboka czerwień ramki */
+            border: 6px solid #B30000;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* Cień, żeby zdjęcie odstawało od tła */
-            z-index: 2; /* Żeby zdjęcie było nad choinkami */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10; /* Zdjęcie zawsze na wierzchu */
             margin: 20px;
+            max-width: 90vw;
         }
 
-        /* Styl dla samego zdjęcia */
         img {
-            max-width: 80vw;
+            max-width: 100%;
             max-height: 70vh; 
             border-radius: 10px;
             display: block;
         }
 
-        /* Styl dla choinek w tle (widżetów) */
-        .tree {
+        /* --- STYLIZACJA TŁA (WIDŻETÓW) --- */
+        .bg-element {
             position: absolute;
-            font-size: 8rem; /* Duże choinki */
-            opacity: 0.8;
-            z-index: 1; /* Choinki są pod zdjęciem */
-            pointer-events: none; /* Żeby nie dało się w nie kliknąć */
+            z-index: 1; /* Tło jest pod zdjęciem */
+            pointer-events: none; /* Nie da się w nie kliknąć */
+            opacity: 0.8; /* Lekka przezroczystość, żeby nie odwracały uwagi od zdjęcia */
         }
 
-        /* Pozycjonowanie choinek */
-        .tree-left {
-            left: 5%;
-            bottom: 10%;
+        /* Renifery (twarze) */
+        .reindeer-1 { font-size: 8rem; left: 5%; top: 15%; transform: rotate(-15deg); }
+        .reindeer-2 { font-size: 7rem; right: 8%; top: 25%; transform: rotate(20deg); }
+        .reindeer-3 { font-size: 6rem; left: 15%; bottom: 20%; transform: rotate(10deg); }
+
+        /* Mikołaj na saniach */
+        .santa { 
+            font-size: 10rem; 
+            right: 10%; 
+            bottom: 10%; 
             transform: rotate(-10deg);
         }
 
-        .tree-right {
-            right: 5%;
-            top: 10%;
-            transform: rotate(15deg);
-            font-size: 10rem;
-        }
+        /* Choinki */
+        .tree-1 { font-size: 9rem; left: 8%; bottom: 5%; }
+        .tree-2 { font-size: 8rem; right: 15%; top: 5%; }
 
-        /* Responsywność - na małych ekranach choinki robią się mniejsze */
+        /* Na mniejszych ekranach (telefonach) zmniejszamy widżety, żeby nie zasłaniały zdjęcia */
         @media (max-width: 900px) {
-            .tree { font-size: 4rem; }
-            .tree-right { font-size: 5rem; }
+            .reindeer-1 { font-size: 4rem; top: 5%; left: 2%; }
+            .reindeer-2 { font-size: 3.5rem; top: 10%; right: 2%; }
+            .reindeer-3 { font-size: 3rem; bottom: 5%; left: 5%; }
+            .santa { font-size: 5rem; bottom: 2%; right: 5%; }
+            .tree-1 { font-size: 4rem; bottom: 2%; left: 2%; }
+            .tree-2 { font-size: 4rem; top: 2%; right: 2%; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Choinki jako widżety w tle -->
-    <div class="tree tree-left">🎄</div>
-    <div class="tree tree-right">🎄</div>
+    <!-- Widżety w tle -->
+    <div class="bg-element reindeer-1">🦌</div>
+    <div class="bg-element reindeer-2">🦌</div>
+    <div class="bg-element reindeer-3">🦌</div>
+    
+    <div class="bg-element tree-1">🎄</div>
+    <div class="bg-element tree-2">🎄</div>
 
-    <!-- Kontener ze zdjęciem -->
+    <!-- Mikołaj na saniach -->
+    <div class="bg-element santa">🎅🛷</div>
+
+    <!-- Główne zdjęcie -->
     <div class="photo-container">
-        <!-- Upewnij się, że nazwa pliku jest poprawna! -->
         <img src="wesolychswiat.jpg" alt="Zdjęcie przy choince">
     </div>
 
