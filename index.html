@@ -18,7 +18,7 @@
             margin: 0;
             font-family: Arial, sans-serif;
             position: relative;
-            overflow: hidden; /* Zapobiega paskom przewijania od elementów w tle */
+            overflow: hidden; 
         }
 
         /* Kontener na zdjęcie - elegancka, czerwona ramka */
@@ -28,7 +28,7 @@
             border: 6px solid #B30000;
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            z-index: 10; /* Zdjęcie zawsze na wierzchu */
+            z-index: 10; 
             margin: 20px;
             max-width: 90vw;
         }
@@ -43,9 +43,9 @@
         /* --- STYLIZACJA TŁA (WIDŻETÓW) --- */
         .bg-element {
             position: absolute;
-            z-index: 1; /* Tło jest pod zdjęciem */
-            pointer-events: none; /* Nie da się w nie kliknąć */
-            opacity: 0.8; /* Lekka przezroczystość, żeby nie odwracały uwagi od zdjęcia */
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.8; 
         }
 
         /* Renifery (twarze) */
@@ -65,7 +65,11 @@
         .tree-1 { font-size: 9rem; left: 8%; bottom: 5%; }
         .tree-2 { font-size: 8rem; right: 15%; top: 5%; }
 
-        /* Na mniejszych ekranach (telefonach) zmniejszamy widżety, żeby nie zasłaniały zdjęcia */
+        /* Laski lukrowe */
+        .candy-1 { font-size: 7rem; left: 8%; top: 5%; transform: rotate(-25deg); }
+        .candy-2 { font-size: 6rem; right: 5%; bottom: 15%; transform: rotate(30deg); }
+
+        /* Na mniejszych ekranach (telefonach) zmniejszamy widżety */
         @media (max-width: 900px) {
             .reindeer-1 { font-size: 4rem; top: 5%; left: 2%; }
             .reindeer-2 { font-size: 3.5rem; top: 10%; right: 2%; }
@@ -73,6 +77,8 @@
             .santa { font-size: 5rem; bottom: 2%; right: 5%; }
             .tree-1 { font-size: 4rem; bottom: 2%; left: 2%; }
             .tree-2 { font-size: 4rem; top: 2%; right: 2%; }
+            .candy-1 { font-size: 4rem; left: 2%; top: 2%; }
+            .candy-2 { font-size: 3.5rem; right: 2%; bottom: 5%; }
         }
     </style>
 </head>
@@ -85,6 +91,10 @@
     
     <div class="bg-element tree-1">🎄</div>
     <div class="bg-element tree-2">🎄</div>
+
+    <!-- Nowe laski lukrowe -->
+    <div class="bg-element candy-1">🍬</div>
+    <div class="bg-element candy-2">🍬</div>
 
     <!-- Mikołaj na saniach -->
     <div class="bg-element santa">🎅🛷</div>
